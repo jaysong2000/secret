@@ -44,61 +44,53 @@
   <div id="statements"></div>
 
   <script>
-    // On load, fade in the main title
-    document.addEventListener('DOMContentLoaded', () => {
-      const title = document.getElementById('title');
-      setTimeout(() => title.classList.add('fade-in'), 100);
-    });
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => document.getElementById('title').classList.add('fade-in'), 100);
+  });
 
-    // Track what stage we’re in
-    let stage = 1;
+  let stage = 1;
+  document.body.addEventListener('click', () => {
+    if (stage === 1) {
+      const line1 = document.getElementById('line1');
+      line1.classList.add('fade-in');
+      line1.addEventListener('transitionend', () => {
+        setTimeout(() => {
+          document.getElementById('line2').classList.add('fade-in');
+          stage = 2;
+        }, 1000);
+      }, { once: true });
+      stage = 1.5;
+    }
+    else if (stage === 2) {
+      const statementsArr = [
+        `"Shape of You" by Ed Sheeran and "Despacito" have been around for more than half your life.`,
+        `You are closer to being in college than being in middle school.`,
+        `You've lived through THREE YouTube logo redesigns.`,
+        `You are older than Cesar Cielo's world record 50 free (2009) which still stands today.`,
+        `You are watching the first 2020-born kids start elementary school.`,
+        `Kids born this year will think of you as you think of someone born in 1993.`,
+        `Frozen will enter its TWELFTH year this year.`,
+        `...`,
+        `But hey...`,
+        `Despite you now being finally eligible for a driver's license...`,
+        `You'll still be a little baby to me 😛`,
+        `Happy birthday old lady :D`,
+        `Enjoy being 16 <3`
+      ];
 
-    document.body.addEventListener('click', () => {
-      // First click → reveal “You are 16 now!” and then “That means...” after 1s
-      if (stage === 1) {
-        const line1 = document.getElementById('line1');
-        line1.classList.add('fade-in');
+      const container = document.getElementById('statements');
+      statementsArr.forEach((text, idx) => {
+        const p = document.createElement('p');
+        p.className = 'hidden';
+        p.textContent = text;
+        container.appendChild(p);
+        // stagger by 1 second
+        setTimeout(() => p.classList.add('fade-in'), idx * 1000);
+      });
 
-        line1.addEventListener('transitionend', () => {
-          setTimeout(() => {
-            document.getElementById('line2').classList.add('fade-in');
-            stage = 2;
-          }, 1000);
-        }, { once: true });
-
-        // Prevent retrigger before stage moves to 2
-        stage = 1.5;
-
-      // Second click → reveal all the fun facts one by one
-      } else if (stage === 2) {
-        const statementsArr = [
-          `"Shape of You" by Ed Sheeran and "Despacito" have been around for more than half your life.`,
-          `You are closer to being in college than being in middle school.`,
-          `You've lived through THREE YouTube logo redesigns.`,
-          `You are older than Cesar Cielo's world record 50 free (2009) which still stands today.`,
-          `You are watching the first 2020-born kids start elementary school.`,
-          `Kids born this year will think of you as you think of someone born in 1993.`,
-          `Frozen (1) will enter its TWELFTH year today!`
-          `But hey...`
-          `Despite you now being finally eligible for a driver's license...`
-          `You'll still be a little baby to me 😛`
-          `Happy birthday old lady :D`
-        ];
-
-        const container = document.getElementById('statements');
-        statementsArr.forEach((text, idx) => {
-          const p = document.createElement('p');
-          p.className = 'hidden';
-          p.textContent = text;
-          container.appendChild(p);
-
-          // Stagger fade-ins by 0.3s each
-          setTimeout(() => p.classList.add('fade-in'), idx * 1000);
-        });
-
-        stage = 3;
-      }
-    });
-  </script>
+      stage = 3;
+    }
+  });
+</script>
 </body>
 </html>

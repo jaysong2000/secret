@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday</title>
+  <style>
+    /* Full-screen purple background and centered white text */
+    body {
+      background-color: purple;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    /* All text starts hidden (opacity 0) */
+    .hidden {
+      opacity: 0;
+    }
+
+    /* Fade-in class to transition to visible (opacity 1) */
+    .fade-in {
+      opacity: 1 !important;
+    }
+
+    /* Transition timing for all headings and paragraphs */
+    h1, h2, h3, p {
+      margin: 10px;
+      text-align: center;
+      transition: opacity 1s ease-in;
+    }
+  </style>
+</head>
+<body>
+  <!-- Pre-defined elements, initially hidden -->
+  <h1 class="hidden" id="title">Happy Birthday</h1>
+  <h2 class="hidden" id="line1">You are 16 now!</h2>
+  <h3 class="hidden" id="line2">That means...</h3>
+  <!-- Container for the later statements -->
+  <div id="statements"></div>
+
+  <script>
+    // On load, fade in the main title
+    document.addEventListener('DOMContentLoaded', () => {
+      const title = document.getElementById('title');
+      setTimeout(() => title.classList.add('fade-in'), 100);
+    });
+
+    // Track what stage we’re in
+    let stage = 1;
+
+    document.body.addEventListener('click', () => {
+      // First click → reveal “You are 16 now!” and then “That means...” after 1s
+      if (stage === 1) {
+        const line1 = document.getElementById('line1');
+        line1.classList.add('fade-in');
+
+        line1.addEventListener('transitionend', () => {
+          setTimeout(() => {
+            document.getElementById('line2').classList.add('fade-in');
+            stage = 2;
+          }, 1000);
+        }, { once: true });
+
+        // Prevent retrigger before stage moves to 2
+        stage = 1.5;
+
+      // Second click → reveal all the fun facts one by one
+      } else if (stage === 2) {
+        const statementsArr = [
+          `"Shape of You" by Ed Sheeran and "Despacito" have been around for more than half your life.`,
+          `You are closer to being in college than being in middle school.`,
+          `You've lived through THREE YouTube logo redesigns.`,
+          `You are older than Cesar Cielo's world record 50 free (2009) which still stands today.`,
+          `You are watching the first 2020-born kids start elementary school.`,
+          `Kids born this year will think of you as you think of someone born in 1993.`,
+          `Frozen (1) will enter its TWELFTH year today!`
+          `But hey...`
+          `Despite you now being finally eligible for a driver's license...`
+          `You'll still be a little baby to me 😛`
+          `Happy birthday old lady :D`
+        ];
+
+        const container = document.getElementById('statements');
+        statementsArr.forEach((text, idx) => {
+          const p = document.createElement('p');
+          p.className = 'hidden';
+          p.textContent = text;
+          container.appendChild(p);
+
+          // Stagger fade-ins by 0.3s each
+          setTimeout(() => p.classList.add('fade-in'), idx * 1000);
+        });
+
+        stage = 3;
+      }
+    });
+  </script>
+</body>
+</html>
